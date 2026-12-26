@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vet402",
+  "version": "0.1.0",
+  "description": "Stop x402 and MPP payments to sellers that took money and delivered nothing, using vet402 public purchase records",
+  "license": "MIT",
+  "keywords": [
+    "x402",
+    "payments",
+    "usdc",
+    "mcp",
+    "copilot-cli"
+  ],
+  "repository": "https://github.com/vet402/vet402-copilot",
+  "homepage": "https://vet402.com"
+}

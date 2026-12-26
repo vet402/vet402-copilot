@@ -1,0 +1,18 @@
+{
+  "name": "vet402",
+  "owner": {
+    "name": "vet402",
+    "email": "support@vet402.com"
+  },
+  "metadata": {
+    "description": "vet402 for GitHub Copilot CLI"
+  },
+  "plugins": [
+    {
+      "name": "vet402",
+      "source": "./",
+      "description": "Stop x402 and MPP payments to sellers that took money and delivered nothing",
+      "version": "0.1.0"
+    }
+  ]
+}

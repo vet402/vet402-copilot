@@ -1,0 +1,32 @@
+{
+  "name": "vet402-copilot",
+  "version": "0.1.0",
+  "description": "Check vet402 public purchase records before x402 or MPP payment tools run in GitHub Copilot CLI",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vet402/vet402-copilot.git"
+  },
+  "homepage": "https://vet402.com",
+  "files": [
+    ".github/plugin",
+    "plugin.json",
+    "mcp.json",
+    "policy.js",
+    "client.js",
+    "config.js",
+    "com.github.copilot",
+    "mcp",
+    "vendor",
+    "SOURCES.md",
+    "CORE_VERSION"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
