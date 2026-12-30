@@ -94,6 +94,8 @@ describe("shell payments", () => {
   for (const command of [
     `mppx ${bad}`,
     `npx -y agentcash fetch ${bad}`,
+    `link-cli mpp pay ${bad}`,
+    `npx -y @stripe/link-cli mpp pay ${bad} --method POST`,
     `sh -c 'tempo request ${bad}'`,
     `git status; tempo request ${bad}`,
     `git status && tempo request ${bad}`,
@@ -103,6 +105,13 @@ describe("shell payments", () => {
   ]) {
     it(command.replace("\n", "\\n"), async () => assert.equal((await bash(command)).decision, "deny"))
   }
+
+  it("link-cli pays a good seller, and a checkout without a seller asks", async () => {
+    assert.equal((await bash(`link-cli mpp pay ${url("good")}`)).ran, true)
+    const r = await bash("link-cli ucp checkout complete chk_1 --spend-request-id lsrq_1 --business network_x")
+    assert.deepEqual([r.decision, r.requests], ["ask", 0])
+    assert.equal((await bash("link-cli auth status")).ran, true)
+  })
 
   it("a URL in a variable asks without a lookup and says why", async () => {
     const r = await bash('tempo request "$SELLER"')
@@ -230,7 +239,7 @@ it("sends the bare URL, the method, the User-Agent and the key", async () => {
   const sent = mock.seen.slice(from)
   assert.equal(sent[0].path, "/api/v1/resolve?q=https%3A%2F%2Fgood.example%2Fa&method=POST")
   assert.equal(sent.length, 2)
-  for (const r of sent) assert.deepEqual([r.agent, r.auth], ["vet402-copilot/0.1.0", "Bearer k1"])
+  for (const r of sent) assert.deepEqual([r.agent, r.auth], ["vet402-copilot/0.1.1", "Bearer k1"])
   assert.doesNotMatch(JSON.stringify(sent), /secret|pw/)
 })
 

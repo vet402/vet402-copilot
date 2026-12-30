@@ -51,7 +51,7 @@ A project's `.env` or settings file cannot change these. An agent that can write
 
 ## What is checked
 
-- Shell commands that call `tempo request`, `mppx`, `agentcash`, `x402-proxy` or `awal x402 pay`, also through `npx`, `sh -c`, `&&` and several lines.
+- Shell commands that call `tempo request`, `mppx`, `agentcash`, `x402-proxy`, `awal x402 pay`, or Stripe Link (`link-cli mpp pay`, `link-cli ucp checkout complete`), also through `npx`, `sh -c`, `&&` and several lines.
 - MCP tools named `x402_pay`, `x402_pay_tool`, `pay_fetch` and [six more](SOURCES.md), on any server. `x402_pay_tool` names no URL, so Copilot always asks.
 - The same calls made by subagents and custom agents.
 
@@ -83,5 +83,11 @@ The seller's URL without user name, query or fragment, and the HTTP method. `vet
 copilot plugin update vet402@vet402
 copilot plugin uninstall vet402@vet402 && copilot plugin marketplace remove vet402
 ```
+
+## Changes (0.1.1)
+
+- Shell guards now spot Stripe Link payment commands such as `link-cli mpp pay` and `link-cli ucp checkout complete`, including common `npx` and `pnpm` forms.
+- Payments inside `package.json` scripts or your own wrapper scripts are still not seen.
+- Bundled `@vet402/guard-core` is updated (see `CORE_VERSION`).
 
 MIT license. Tested with Copilot CLI 1.0.129 on macOS.

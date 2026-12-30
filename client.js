@@ -1,7 +1,7 @@
 import { check, configureClient, find, priceSentence } from "./vendor/guard-core/index.js"
 import { apiBase, apiKey } from "./config.js"
 
-export const VERSION = "0.1.0"
+export const VERSION = "0.1.1"
 
 /** Two requests per seller, so one lookup takes at most 12 seconds. The hook gives up after 20. */
 export function setup(timeoutMs = 6000) {
