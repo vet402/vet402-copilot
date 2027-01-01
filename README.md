@@ -1,4 +1,4 @@
-# vet402 for GitHub Copilot CLI
+# vet402 for GitHub Copilot CLI and VS Code
 
 Stop Copilot before it pays an x402 or MPP seller that took money and delivered nothing. vet402 buys from sellers and publishes what came back. This plugin reads that record before a payment runs. No key, no wallet, no setup.
 
@@ -18,6 +18,16 @@ An approval prompt that starts with `vet402` means payments are checked. Choose 
 
 Then try a lookup: `Use vet402_check on https://api.exa.ai/search`.
 
+## Use it in VS Code
+
+VS Code finds the plugin you installed with the commands above. Restart VS Code, open Chat, and select **Copilot** as the Session Target and **Manual permissions**. Then ask it to run `tempo request not-a-url`. The prompt that starts with `vet402` appears in the chat. Choose **Skip**.
+
+- With **Manual permissions**, VS Code asks you about a seller with no record and shows the reason from vet402.
+- With **Allow all**, a BLOCK still stops. VS Code does not show the other vet402 prompts, so a seller with no record is paid without asking. Expect the same for each row below that says "Copilot asks you".
+- With **Local** as the Session Target, this plugin does not check payments. Microsoft is removing Local by February 2027. Use **Copilot**.
+
+Tested with VS Code 1.151.1 on macOS, without a GitHub sign-in, using a custom model. Not tested yet in VS Code: Autopilot, Assisted permissions, subagents, Windows and Linux.
+
 ## What happens before a payment
 
 | vet402 record for this URL and method | Result |
@@ -29,9 +39,9 @@ Then try a lookup: `Use vet402_check on https://api.exa.ai/search`.
 | No record, or vet402 cannot be reached | Copilot asks you |
 | The URL cannot be read, for example `tempo request "$URL"` | Copilot asks you |
 
-The prompt names the seller and the reason. It also appears with `--allow-all-tools` and `--yolo`. When nobody can answer (`copilot -p`, autopilot), the payment does not run. In one command, every seller must pass.
+The prompt names the seller and the reason. In Copilot CLI, it also appears with `--allow-all-tools` and `--yolo`. When nobody can answer in the CLI (`copilot -p`, autopilot), the payment does not run. VS Code is different: see [Use it in VS Code](#use-it-in-vs-code). In one command, every seller must pass.
 
-**Assisted Permissions answers for you.** An AI reviews the prompt and can say Yes without you. A BLOCK still stops. Use `/permissions manual` to answer yourself.
+**Assisted Permissions answers for you.** An AI reviews the prompt and can say Yes without you. A BLOCK still stops. In Copilot CLI, use `/permissions manual` to answer yourself. In VS Code, pick **Manual permissions**.
 
 ## Allow a seller yourself
 
