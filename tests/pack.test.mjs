@@ -20,6 +20,7 @@ it("the package holds the plugin and nothing else", () => {
     "com.github.copilot/hooks/hooks.json",
     "com.github.copilot/hooks/pre_tool_use.mjs",
     "config.js",
+    "find_format.js",
     "mcp.json",
     "mcp/server.mjs",
     "package.json",

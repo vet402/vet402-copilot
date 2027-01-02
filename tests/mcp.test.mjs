@@ -36,7 +36,7 @@ it("the declared MCP server checks a URL and finds sellers", async () => {
     const found = await tool("vet402_find_sellers", { query: "weather" })
     assert.deepEqual([found.none, found.sellers[0].url], [false, "https://good.example/weather"])
     assert.equal((await tool("vet402_find_sellers", { query: "nothing" })).none, true)
-    assert.ok(mock.seen.every((r) => r.agent === "vet402-copilot/0.1.1"))
+    assert.ok(mock.seen.every((r) => r.agent === "vet402-copilot/0.1.2"))
   } finally {
     child.kill()
     await mock.close()

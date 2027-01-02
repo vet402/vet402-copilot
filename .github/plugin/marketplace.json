@@ -12,7 +12,7 @@
       "name": "vet402",
       "source": "./",
       "description": "Stop x402 and MPP payments to sellers that took money and delivered nothing",
-      "version": "0.1.1"
+      "version": "0.1.2"
     }
   ]
 }

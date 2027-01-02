@@ -239,7 +239,7 @@ it("sends the bare URL, the method, the User-Agent and the key", async () => {
   const sent = mock.seen.slice(from)
   assert.equal(sent[0].path, "/api/v1/resolve?q=https%3A%2F%2Fgood.example%2Fa&method=POST")
   assert.equal(sent.length, 2)
-  for (const r of sent) assert.deepEqual([r.agent, r.auth], ["vet402-copilot/0.1.1", "Bearer k1"])
+  for (const r of sent) assert.deepEqual([r.agent, r.auth], ["vet402-copilot/0.1.2", "Bearer k1"])
   assert.doesNotMatch(JSON.stringify(sent), /secret|pw/)
 })
 
